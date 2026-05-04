@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Calculus Lab - Maxima, Minima & Saddle Points</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <span class="logo-icon">📐</span>
+                <span>Virtual Lab</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#theory" class="nav-link">Theory</a></li>
+                <li><a href="#experiment" class="nav-link">Experiment</a></li>
+                <li><a href="#pretest" class="nav-link">Pre-Test</a></li>
+                <li><a href="#posttest" class="nav-link">Post-Test</a></li>
+                <li><a href="#contributors" class="nav-link">Contributors</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Visualize Calculus Like Never Before</h1>
+            <p class="hero-subtitle">Explore Maxima, Minima & Saddle Points with step-by-step solutions</p>
+            <button class="cta-button" onclick="document.getElementById('experiment').scrollIntoView({behavior: 'smooth'})">
+                Start Experiment
+            </button>
+        </div>
+        <div class="floating-symbols">
+            <div class="symbol">∫</div>
+            <div class="symbol">∂</div>
+            <div class="symbol">∇</div>
+            <div class="symbol">Σ</div>
+            <div class="symbol">π</div>
+        </div>
+        <div class="animated-orbs">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+        </div>
+    </section>
+
+    <!-- EXPERIMENT SECTION -->
+    <section id="experiment" class="experiment-section">
+        <div class="container">
+            <h2 class="section-title">Experiment Lab</h2>
+            
+            <div class="experiment-container">
+                <!-- LEFT PANEL -->
+                <div class="input-panel">
+                    <h3>Input Function</h3>
+                    
+                    <div class="input-group">
+                        <label>Select Example or Enter Custom Function</label>
+                        <select id="exampleDropdown" class="example-dropdown" onchange="loadExample(this.value)">
+                            <option value="">-- Select Example --</option>
+                            <option value="x**2 + y**2">x² + y² (Minimum)</option>
+                            <option value="-(x**2 + y**2)">-x² - y² (Maximum)</option>
+                            <option value="x**2 - y**2">x² - y² (Saddle Point)</option>
+                            <option value="x**3 + y**3 - 3*x*y">x³ + y³ - 3xy (Complex)</option>
+                            <option value="x**2 - 2*x + y**2 - 4*y + 1">x² - 2x + y² - 4y + 1</option>
+                            <option value="x**2 * y">x²y (Saddle)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>f(x, y) =</label>
+                        <input 
+                            type="text" 
+                            id="functionInput" 
+                            class="function-input" 
+                            placeholder="e.g., x**2 + y**2"
+                            value="x**2 + y**2"
+                        >
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-solve" onclick="solveFunction()">
+                            <span class="btn-icon">⚡</span> Solve
+                        </button>
+                        <button class="btn btn-clear" onclick="clearResults()">
+                            <span class="btn-icon">🗑️</span> Clear
+                        </button>
+                    </div>
+
+                    <div id="loadingSpinner" class="loading-spinner hidden">
+                        <div class="spinner"></div>
+                        <p>Analyzing function...</p>
+                    </div>
+                </div>
+
+                <!-- RIGHT PANEL -->
+                <div class="output-panel">
+                    <h3>Solution Steps</h3>
+                    <div id="stepsContainer" class="steps-container">
+                        <div class="empty-state">
+                            <p>👆 Enter a function and click "Solve" to see detailed steps</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GRAPH SECTION -->
+            <div class="graph-section">
+                <h3>3D Surface Visualization</h3>
+                <div id="plotlyGraph" class="graph-container"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- THEORY SECTION -->
+    <section id="theory" class="theory-section">
+        <div class="container">
+            <h2 class="section-title">Theory & Concepts</h2>
+            
+            <div class="accordion">
+                <!-- Accordion Item 1 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span class="accordion-icon">📊</span>
+                        <h4>Partial Derivatives</h4>
+                        <span class="toggle-arrow">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>
+                            <strong>Partial derivatives</strong> measure how a function changes with respect to one variable while keeping others constant.
+                        </p>
+                        <p>For f(x, y):</p>
+                        <ul>
+                            <li><strong>∂f/∂x</strong> = Rate of change in x-direction</li>
+                            <li><strong>∂f/∂y</strong> = Rate of change in y-direction</li>
+                        </ul>
+                        <p>
+                            <strong>Example:</strong> If f(x,y) = x² + y², then:
+                            <br>∂f/∂x = 2x
+                            <br>∂f/∂y = 2y
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Accordion Item 2 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span class="accordion-icon">🎯</span>
+                        <h4>Critical Points</h4>
+                        <span class="toggle-arrow">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>
+                            <strong>Critical points</strong> are where the gradient equals zero (∂f/∂x = 0 and ∂f/∂y = 0).
+                        </p>
+                        <p>These are potential locations for:</p>
+                        <ul>
+                            <li>Local Maximum</li>
+                            <li>Local Minimum</li>
+                            <li>Saddle Point</li>
+                        </ul>
+                        <p>
+                            <strong>Finding Critical Points:</strong>
+                            <br>1. Calculate ∂f/∂x and ∂f/∂y
+                            <br>2. Set both equal to 0
+                            <br>3. Solve the system of equations
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Accordion Item 3 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span class="accordion-icon">📈</span>
+                        <h4>Second Derivative Test</h4>
+                        <span class="toggle-arrow">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>
+                            The <strong>Second Derivative Test</strong> uses the Hessian matrix to classify critical points.
+                        </p>
+                        <p><strong>Hessian Matrix:</strong></p>
+                        <p style="font-family: monospace; background: #1a1f3a; padding: 10px; border-radius: 8px;">
+                            H = | ∂²f/∂x²    ∂²f/∂x∂y |
+                            <br>    | ∂²f/∂y∂x    ∂²f/∂y² |
+                        </p>
+                        <p><strong>Determinant D = (∂²f/∂x²)(∂²f/∂y²) - (∂²f/∂x∂y)²</strong></p>
+                        <ul>
+                            <li>If D > 0 and ∂²f/∂x² > 0 → <strong>Local Minimum</strong></li>
+                            <li>If D > 0 and ∂²f/∂x² < 0 → <strong>Local Maximum</strong></li>
+                            <li>If D < 0 → <strong>Saddle Point</strong></li>
+                            <li>If D = 0 → <strong>Test Inconclusive</strong></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Accordion Item 4 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span class="accordion-icon">🔍</span>
+                        <h4>Numerical Methods</h4>
+                        <span class="toggle-arrow">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>
+                            Since most functions don't have closed-form derivatives, we use <strong>numerical approximation</strong>.
+                        </p>
+                        <p><strong>Central Difference Method:</strong></p>
+                        <p style="font-family: monospace; background: #1a1f3a; padding: 10px; border-radius: 8px;">
+                            ∂f/∂x ≈ [f(x+h, y) - f(x-h, y)] / (2h)
+                        </p>
+                        <p>Where h is a small step size (typically 0.0001)</p>
+                        <p>This method is accurate to O(h²) error.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRE-TEST SECTION -->
+    <section id="pretest" class="test-section pre-test-section">
+        <div class="container">
+            <h2 class="section-title">Pre-Test Assessment</h2>
+            <p class="test-subtitle">Test your understanding before diving into experiments</p>
+            
+            <div id="pretestContainer" class="test-container">
+                <!-- Questions will be generated by JavaScript -->
+            </div>
+
+            <div id="pretestResult" class="test-result hidden">
+                <div class="result-card">
+                    <h3>Pre-Test Result</h3>
+                    <div class="score-circle">
+                        <span id="pretestScore">0</span>%
+                    </div>
+                    <p id="pretestMessage"></p>
+                    <button class="btn btn-primary" onclick="resetPreTest()">Retake Test</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- POST-TEST SECTION -->
+    <section id="posttest" class="test-section post-test-section">
+        <div class="container">
+            <h2 class="section-title">Post-Test Assessment</h2>
+            <p class="test-subtitle">Verify your learning after completing experiments</p>
+            
+            <div id="posttestContainer" class="test-container">
+                <!-- Questions will be generated by JavaScript -->
+            </div>
+
+            <div id="posttestResult" class="test-result hidden">
+                <div class="result-card">
+                    <h3>Post-Test Result</h3>
+                    <div class="score-circle">
+                        <span id="posttestScore">0</span>%
+                    </div>
+                    <p id="posttestMessage"></p>
+                    <button class="btn btn-primary" onclick="resetPostTest()">Retake Test</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTRIBUTORS SECTION -->
+    <section id="contributors" class="contributors-section">
+        <div class="container">
+            <h2 class="section-title">Meet Our Team</h2>
+            <p class="contributors-subtitle">Dedicated professionals shaping the future of virtual education</p>
+            
+            <!-- Project Guide -->
+            <div class="contributors-container">
+                <div class="contributor-card guide-card">
+                    <div class="contributor-header">
+                        <div class="role-badge guide-badge">Project Guide</div>
+                        <span class="contributor-icon">👨‍🏫</span>
+                    </div>
+                    <h3 class="contributor-name">Dr. Rajesh Talekar</h3>
+                    <p class="contributor-role">Project Guide & Mentor</p>
+                    <p class="contributor-department">Department: AS&H </p>
+                    <div class="contributor-contributions">
+                        <h4>Contributions:</h4>
+                        <ul>
+                            <li>Academic guidance & concept validation</li>
+                            <li>Project supervision & oversight</li>
+                            <li>Research direction & methodology</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Team Leader -->
+                <div class="contributor-card leader-card">
+                    <div class="contributor-header">
+                        <div class="role-badge leader-badge">Team Leader</div>
+                        <span class="contributor-icon">👨‍💼</span>
+                    </div>
+                    <h3 class="contributor-name">Kushal Chaudhari</h3>
+                    <p class="contributor-role">Team Leader & Lead Developer</p>
+                    <p class="contributor-email">
+                        <span class="email-icon">✉️</span>
+                        <a href="mailto:kushal.chaudhari25@pccoepune.org">kushal.chaudhari25@pccoepune.org</a>
+                    </p>
+                    <div class="contributor-contributions">
+                        <h4>Contributions:</h4>
+                        <ul>
+                            <li>System architecture & design</li>
+                            <li>Core development & implementation</li>
+                            <li>Project management & coordination</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Development Team -->
+            <div class="development-team-section">
+                <h3 class="team-subtitle">Development Team</h3>
+                <div class="dev-team-grid">
+                    <!-- Frontend Developer -->
+                    <div class="contributor-card dev-card">
+                        <div class="contributor-header">
+                            <div class="role-badge dev-badge">Frontend Developer</div>
+                            <span class="contributor-icon">🎨</span>
+                        </div>
+                        <h3 class="contributor-name">Harshit Dhonde</h3>
+                         <p class="contributor-email">
+                        <span class="email-icon">✉️</span>
+                        <a href="mailto:harshit.dhonde25@pccoepune.org">harshit.dhonde25@pccoepune.org</a>
+                    </p>
+                        <p class="contributor-role">UI/UX Developer</p>
+                        <div class="contributor-contributions">
+                            <h4>Contributions:</h4>
+                            <ul>
+                                <li>UI/UX design & interface</li>
+                                <li>Interactive components</li>
+                                <li>Responsive styling</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Backend Developer -->
+                    <div class="contributor-card dev-card">
+                        <div class="contributor-header">
+                            <div class="role-badge dev-badge">Backend Developer</div>
+                            <span class="contributor-icon">⚙️</span>
+                        </div>
+                        <h3 class="contributor-name">Aditya Lodhi</h3>
+                         <p class="contributor-email">
+                        <span class="email-icon">✉️</span>
+                        <a href="mailto:adtiya.lodhi25@pccoepune.org">aditya.lodhi25@pccoepune.org</a>
+                    </p>
+                        <p class="contributor-role">Backend Developer</p>
+                        <div class="contributor-contributions">
+                            <h4>Contributions:</h4>
+                            <ul>
+                                <li>Algorithm implementation</li>
+                                <li>Data processing & handling</li>
+                                <li>Server-side validation</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Full Stack Developer -->
+                    <div class="contributor-card dev-card">
+                        <div class="contributor-header">
+                            <div class="role-badge dev-badge">Full Stack Developer</div>
+                            <span class="contributor-icon">🚀</span>
+                        </div>
+                        <h3 class="contributor-name">Abhinav Ramakrishnan</h3>
+                         <p class="contributor-email">
+                        <span class="email-icon">✉️</span>
+                        <a href="mailto:abhinav.ramakrishnan25@pccoepune.org">abhinav.ramakrishnan25@pccoepune.org</a>
+                    </p>
+                        <p class="contributor-role">Full Stack Developer</p>
+                        <div class="contributor-contributions">
+                            <h4>Contributions:</h4>
+                            <ul>
+                                <li>System integration</li>
+                                <li>Testing & quality assurance</li>
+                                <li>Documentation & deployment</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 Virtual Calculus Lab. Built for College Education. 🎓</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
